@@ -26,7 +26,7 @@ public class MazeRouter {
             System.exit(1);
         }
     }
-
+    //Le o txt, monta a matriz e guarda as posições S e T, Valida se o mapa está correto (dimensoes, simbolos, S e T) 
     static Mapa lerMapa(Path arquivo) throws IOException {
         List<String> linhas = Files.readAllLines(arquivo);
         if (linhas.size() != TAM) {
@@ -64,7 +64,7 @@ public class MazeRouter {
         }
         return new Mapa(grade, origem, destino);
     }
-
+    //BFS começando no S, Quando encontra T chama a reconstruirCaminho.
     static List<Posicao> buscarCaminho(Mapa mapa) {
         ArrayDeque<Posicao> fila = new ArrayDeque<>();
         Posicao[][] anterior = new Posicao[TAM][TAM];
@@ -88,7 +88,7 @@ public class MazeRouter {
         }
         return List.of();
     }
-
+    //Começa em T e consulta a matriz anterior para voltar até S, uma célula por vez e inverte a lista antes de devolver.
     static List<Posicao> reconstruirCaminho(Posicao[][] anterior, Posicao inicio, Posicao fim) {
         List<Posicao> caminho = new ArrayList<>();
         Posicao atual = fim;
